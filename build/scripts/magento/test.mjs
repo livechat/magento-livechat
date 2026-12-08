@@ -8,4 +8,6 @@ if (!project) {
 }
 
 const args = process.argv.slice(3);
-await $({ verbose: false, stdio: "inherit" })`docker compose -f ${composeFile} -p ${project} exec -T -u 33:33 -w /var/www/html php vendor/bin/phpunit --bootstrap vendor/autoload.php --colors=always ${args} app/code/LiveChat/LiveChat/Test/Unit/Controller`;
+for (const dir of ["Controller", "view"]) {
+	await $({ verbose: false, stdio: "inherit" })`docker compose -f ${composeFile} -p ${project} exec -T -u 33:33 -w /var/www/html php vendor/bin/phpunit --bootstrap vendor/autoload.php --colors=always ${args} app/code/LiveChat/LiveChat/Test/Unit/${dir}`;
+}

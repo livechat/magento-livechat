@@ -10,6 +10,7 @@
 			<directory suffix="Test.php">Test/Unit</directory>
 			<!-- Needs real Magento classes: run with pnpm test:magento -->
 			<exclude>Test/Unit/Controller</exclude>
+			<exclude>Test/Unit/view</exclude>
 		</testsuite>
 	</testsuites>
 </phpunit>
