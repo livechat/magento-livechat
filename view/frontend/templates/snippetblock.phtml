@@ -6,7 +6,11 @@
 ?>
 <?php if (null !== $block->getLicenseId()): ?>
 <script src="<?= $escaper->escapeUrl($block->getUrl('livechat/getvisitor')) ?>"></script>
-<?php ob_start(); try { ?>
+<?php
+// phpcs:ignore Magento2.Functions.DiscouragedFunction -- buffers the inline script so SecureHtmlRenderer can add the CSP nonce
+ob_start();
+try {
+    ?>
   window.__lc = window.__lc || {};
   window.__lc.integration_name = "magento";
   window.__lc.product_name = "livechat";
@@ -99,7 +103,13 @@
     }
 
   <?php endif; ?>
-<?php $scriptContent = ob_get_contents(); } finally { ob_end_clean(); } ?>
+<?php
+    // phpcs:ignore Magento2.Functions.DiscouragedFunction
+    $scriptContent = ob_get_contents();
+} finally {
+    ob_end_clean();
+}
+?>
 <?php if (isset($secureRenderer)): ?>
 <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptContent, false) ?>
 <?php else: ?>

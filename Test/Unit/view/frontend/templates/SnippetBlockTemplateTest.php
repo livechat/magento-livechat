@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace LiveChat\LiveChat\Test\Unit\view\frontend\templates;
 
 use LiveChat\LiveChat\Block\SnippetBlock;
+use Magento\Framework\Escaper;
 use Magento\Framework\View\Helper\SecureHtmlRenderer;
 use PHPUnit\Framework\TestCase;
 
@@ -18,7 +19,6 @@ class SnippetBlockTemplateTest extends TestCase
         $block = $this->createStub(SnippetBlock::class);
         $block->method('getLicenseId')->willReturn('12345678');
         $block->method('isCartSet')->willReturn(false);
-        $block->method('escapeUrl')->willReturnArgument(0);
         $block->method('getUrl')->willReturnArgument(0);
 
         $rendered = [];
@@ -71,7 +71,6 @@ class SnippetBlockTemplateTest extends TestCase
         $block->method('getLicenseId')->willReturn('12345678');
         $block->method('isCartSet')->willReturn(true);
         $block->method('isOrderPlacedPage')->willReturn(false);
-        $block->method('escapeUrl')->willReturnArgument(0);
         $block->method('getUrl')->willReturnArgument(0);
 
         $content = null;
@@ -94,7 +93,6 @@ class SnippetBlockTemplateTest extends TestCase
         $block = $this->createStub(SnippetBlock::class);
         $block->method('getLicenseId')->willReturn('12345678');
         $block->method('isCartSet')->willReturn(false);
-        $block->method('escapeUrl')->willReturnArgument(0);
         $block->method('getUrl')->willReturnArgument(0);
 
         $level = ob_get_level();
@@ -128,6 +126,8 @@ class SnippetBlockTemplateTest extends TestCase
         if ($secureRenderer === null) {
             unset($secureRenderer);
         }
+        $escaper = $this->createStub(Escaper::class);
+        $escaper->method('escapeUrl')->willReturnArgument(0);
         $level = ob_get_level();
         ob_start();
         try {
