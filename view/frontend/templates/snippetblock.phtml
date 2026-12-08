@@ -4,17 +4,13 @@
  */
 ?>
 <?php if (null !== $block->getLicenseId()): ?>
-<script src="<?= $escaper->escapeUrl($block->getUrl('livechat/getvisitor')) ?>"></script>
 <script>
   window.__lc = window.__lc || {};
   window.__lc.integration_name = "magento";
   window.__lc.product_name = "livechat";
   window.__lc.license = <?= (int)$block->getLicenseId() ?>;
-  if(livechat_visitor_data) {
-    window.__lc.visitor = livechat_visitor_data;
-  }
-
   ;(function(n,t,c){
+    var visitorReady = false, initRequested = false;
     function i(n){
       return e._h?e._h.apply(null,n):e._q.push(n)
     }
@@ -39,6 +35,10 @@
         i(["call",c.call(arguments)])
       },
       init:function(){
+        if(!visitorReady) {
+          initRequested = true;
+          return;
+        }
         var n=t.createElement("script");
         n.async=!0,
         n.src="https://cdn.livechatinc.com/tracking.js",
@@ -46,6 +46,20 @@
       }
     };
     !n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e
+
+    var visitorScript = t.createElement("script");
+    visitorScript.async = true;
+    visitorScript.src = "<?= $escaper->escapeJs($block->getUrl('livechat/getvisitor')) ?>";
+    visitorScript.onload = visitorScript.onerror = function() {
+      visitorReady = true;
+      if(n.livechat_visitor_data) {
+        n.__lc.visitor = n.livechat_visitor_data;
+      }
+      if(initRequested) {
+        e.init();
+      }
+    };
+    t.head.appendChild(visitorScript);
   }(window,document,[].slice))
 
   <?php if ($block->isCartSet()): ?>
